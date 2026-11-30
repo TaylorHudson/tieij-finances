@@ -46,7 +46,6 @@ async function renderizarEditar() {
   const { MemoryRouter, Route, Routes } = await import('react-router-dom')
   const { queryKeys } = await import('../../lib/query')
   const { sheetsMock } = await import('../../lib/mocks/cliente')
-  const { StatusBar } = await import('../../components/StatusBar')
   const { EditarOrcamentoPage } = await import('./EditarOrcamentoPage')
 
   const dados = await sheetsMock.bootstrap()
@@ -60,7 +59,6 @@ async function renderizarEditar() {
       h(
         MemoryRouter,
         { initialEntries: ['/orcamentos/orc_carnes/editar'] },
-        h(StatusBar),
         h(
           Routes,
           null,
@@ -89,7 +87,7 @@ describe('edição de orçamento', () => {
     const html = await renderizarEditar()
     const alvo = textoFormulario(html)
     expect(emOrdem(alvo, [
-      '9:41', 'Editar Orçamento', 'Quanto você quer planejar?', 'R$ 125,00',
+      'Editar Orçamento', 'Quanto você quer planejar?', 'R$ 125,00',
       'Nome do orçamento', 'Carnes', 'Ícone (opcional)', 'Comida', 'Mercado',
       'Transporte', 'Casa', 'Saúde', 'Lazer', 'Educação', 'Outros',
       'Quinzena', '1ª quinzena', '01–15 nov', '2ª quinzena', '16–30 nov',

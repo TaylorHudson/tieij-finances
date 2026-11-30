@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Lock, Mail } from 'lucide-react'
-import { StatusBar } from '../../components/StatusBar'
 import { useAutenticar } from '../../lib/hooks'
 import { usarMocks } from '../../lib/env'
 import { storage } from '../../lib/storage'
@@ -37,7 +36,6 @@ export function LoginPage() {
 
   return (
     <main className="gradiente-login mx-auto flex min-h-screen w-full max-w-[390px] flex-col text-white">
-      <StatusBar claro />
       <div className="flex flex-1 flex-col gap-5 px-5 pt-2 pb-6">
         <div className="flex items-center gap-2">
           <span className="flex size-9 items-center justify-center rounded-[11px] bg-white/[0.12] font-display text-[22px] font-bold">

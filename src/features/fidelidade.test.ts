@@ -44,7 +44,6 @@ async function renderizar(caminho: string, rota: string, comNav = false) {
   const { MemoryRouter, Route, Routes } = await import('react-router-dom')
   const { queryKeys } = await import('../lib/query')
   const { sheetsMock } = await import('../lib/mocks/cliente')
-  const { StatusBar } = await import('../components/StatusBar')
   const { BottomNav } = await import('../components/BottomNav')
   const { DetalheOrcamentoPage } = await import('./orcamentos/DetalheOrcamentoPage')
   const { AjustesPage } = await import('./ajustes/AjustesPage')
@@ -68,7 +67,6 @@ async function renderizar(caminho: string, rota: string, comNav = false) {
       h(
         MemoryRouter,
         { initialEntries: [rota] },
-        h(StatusBar),
         h(Routes, null, h(Route, { path: caminho, element: h(Pagina) })),
         comNav ? h(BottomNav) : null,
       ),
@@ -82,7 +80,7 @@ describe('fidelidade dos ajustes aprovados', () => {
     const alvo = texto(html)
 
     expectEmOrdem('Orçamento', alvo, [
-      '9:41', 'Carnes', '1ª quinzena · 01–15 nov', '2 compras', 'Restante do planejamento',
+      'Carnes', '1ª quinzena · 01–15 nov', '2 compras', 'Restante do planejamento',
       'R$ 78,50', 'de R$ 125,00 planejados', 'R$ 46,50 gastos', '37% utilizado',
       'Gasto', 'R$ 46,50', 'Restam', '4 dias', 'Por dia', 'R$ 19,62',
       'Compras', '2', 'Açougue do Zé', 'Hoje · 12 nov', '- R$ 32,90',
@@ -118,10 +116,10 @@ describe('fidelidade dos ajustes aprovados', () => {
     const alvo = texto(html)
 
     expectEmOrdem('Ajustes', alvo, [
-      '9:41', 'Ajustes', 'Aparência, categorias e ícones do app.', 'Perfil',
+      'Ajustes', 'Aparência, categorias e ícones do app.', 'Perfil',
       'Nome, e-mail e senha', 'PERSONALIZAÇÃO', 'Aparência', 'Tema, cores e densidade',
       'Categorias', 'Criar, editar e excluir', 'Ícones', 'Escolha os símbolos dos cartões',
-      'Sair', 'tieij.cash · v0.3.1', 'Início', 'Extrato', 'Planejar', 'Ajustes',
+      'Sair', 'tieij.cash · v0.3.2', 'Início', 'Extrato', 'Planejar', 'Ajustes',
     ])
 
     for (const trecho of [
@@ -152,7 +150,7 @@ describe('fidelidade dos ajustes aprovados', () => {
     const alvo = textoFormulario(html)
 
     expectEmOrdem('Perfil', alvo, [
-      '9:41', 'Perfil', 'T', 'Taylor', 'Uso pessoal • neste dispositivo',
+      'Perfil', 'T', 'Taylor', 'Uso pessoal • neste dispositivo',
       'DADOS PESSOAIS', 'Nome', 'Taylor', 'E-mail', 'taylor@email.com',
       'Senha', '••••••••', 'Salvar Perfil',
     ])

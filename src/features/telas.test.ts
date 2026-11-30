@@ -38,7 +38,6 @@ describe('textos das telas', () => {
     const { sheetsMock } = await import('../lib/mocks/cliente')
     const { ExtratoPage } = await import('./lancamentos/ExtratoPage')
     const { PlanejarPage } = await import('./orcamentos/PlanejarPage')
-    const { StatusBar } = await import('../components/StatusBar')
     const { BottomNav } = await import('../components/BottomNav')
 
     const dados = await sheetsMock.bootstrap()
@@ -50,7 +49,7 @@ describe('textos das telas', () => {
         h(
           QueryClientProvider,
           { client },
-          h(MemoryRouter, { initialEntries: [rota] }, h(StatusBar), h(Pagina), h(BottomNav)),
+          h(MemoryRouter, { initialEntries: [rota] }, h(Pagina), h(BottomNav)),
         ),
       )
 
@@ -60,7 +59,7 @@ describe('textos das telas', () => {
     const planejar = texto(planejarHtml)
 
     const alvoExtrato = [
-      '9:41', 'Extrato', 'Novembro de 2026', '1ª quinzena', '2ª quinzena', 'Entradas',
+      'Extrato', 'Novembro de 2026', '1ª quinzena', '2ª quinzena', 'Entradas',
       '+ R$ 1.850,00', 'Saídas', '- R$ 609,50', 'Tudo', 'Despesas', 'Receitas', 'Hoje',
       '· 12 nov', 'Mercado Pão de Açúcar', 'Carnes', '- R$ 46,50', 'Uber', 'Transporte',
       '- R$ 24,90', 'Café do Centro', 'Alimentação', '- R$ 12,00', 'Ontem', '· 11 nov',
@@ -68,7 +67,7 @@ describe('textos das telas', () => {
       '- R$ 45,90', 'Início', 'Extrato', 'Planejar', 'Ajustes',
     ]
     const alvoPlanejar = [
-      '9:41', 'Planejar', 'Distribua seu salário entre as quinzenas.', '1ª quinzena', 'Atual',
+      'Planejar', 'Distribua seu salário entre as quinzenas.', '1ª quinzena', 'Atual',
       '01–15 nov', 'R$ 1.240,50', 'disponível', '33% usado', '2ª quinzena', '16–30 nov',
       'R$ 0,00', 'aguardando salário', 'Ainda não iniciada', 'Orçamentos',
       'Planejado na quinzena', 'R$ 1.025,00', '83% do salário', 'R$ 215,50 livre', 'Carnes',
@@ -155,7 +154,6 @@ describe('textos das telas', () => {
     const { sheetsMock } = await import('../lib/mocks/cliente')
     const { NovoLancamentoPage } = await import('./lancamentos/NovoLancamentoPage')
     const { NovoOrcamentoPage } = await import('./orcamentos/NovoOrcamentoPage')
-    const { StatusBar } = await import('../components/StatusBar')
 
     const dados = await sheetsMock.bootstrap()
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -166,7 +164,7 @@ describe('textos das telas', () => {
         h(
           QueryClientProvider,
           { client },
-          h(MemoryRouter, { initialEntries: [rota] }, h(StatusBar), h(Pagina)),
+          h(MemoryRouter, { initialEntries: [rota] }, h(Pagina)),
         ),
       )
 
@@ -178,19 +176,19 @@ describe('textos das telas', () => {
     const orcamento = textoFormulario(htmlOrcamento)
 
     const alvoLancamento = [
-      '9:41', 'Novo lançamento', 'Despesa', 'Receita', 'Valor da despesa', 'R$ 0,00', 'Nome',
+      'Novo lançamento', 'Despesa', 'Receita', 'Valor da despesa', 'R$ 0,00', 'Nome',
       'Categoria (opcional)', 'Mercado', 'Carnes', 'Transporte', 'Moradia',
       'Lazer', 'Saúde', 'Educação', 'Outros', 'Orçamento (opcional)', 'Sem orçamento', 'Carnes',
       'Mercado', 'Transporte', 'Contas fixas',
       'Quinzena', '1ª quinzena', '01–15 nov', '2ª quinzena', '16–30 nov', 'Salvar Despesa',
     ]
     const alvoReceita = [
-      '9:41', 'Nova receita', 'Despesa', 'Receita', 'Valor da receita', 'R$ 1.850,00', 'Nome',
+      'Nova receita', 'Despesa', 'Receita', 'Valor da receita', 'R$ 1.850,00', 'Nome',
       'Salário 1ª quinzena', 'Quinzena', '1ª quinzena', '01–15 nov', '2ª quinzena', '16–30 nov',
       'Repetir todo mês', 'Entra automaticamente na 1ª quinzena', 'Salvar Receita',
     ]
     const alvoOrcamento = [
-      '9:41', 'Novo orçamento', 'Quanto você quer planejar?', 'R$ 125,00', 'Nome do orçamento',
+      'Novo orçamento', 'Quanto você quer planejar?', 'R$ 125,00', 'Nome do orçamento',
       'Carnes', 'Ícone (opcional)', 'Comida', 'Mercado', 'Transporte', 'Casa', 'Saúde', 'Lazer',
       'Educação', 'Outros', 'Quinzena', '1ª quinzena', '01–15 nov', '2ª quinzena', '16–30 nov',
       'Salvar Orçamento',
@@ -260,7 +258,6 @@ describe('textos das telas', () => {
     const { queryKeys } = await import('../lib/query')
     const { sheetsMock } = await import('../lib/mocks/cliente')
     const { NovoLancamentoPage } = await import('./lancamentos/NovoLancamentoPage')
-    const { StatusBar } = await import('../components/StatusBar')
 
     const dados = await sheetsMock.bootstrap()
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -269,7 +266,7 @@ describe('textos das telas', () => {
       h(
         QueryClientProvider,
         { client },
-        h(MemoryRouter, { initialEntries: ['/lancamentos/novo'] }, h(StatusBar), h(NovoLancamentoPage)),
+        h(MemoryRouter, { initialEntries: ['/lancamentos/novo'] }, h(NovoLancamentoPage)),
       ),
     )
     const alvo = textoFormulario(html)
