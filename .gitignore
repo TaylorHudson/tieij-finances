@@ -1,0 +1,21 @@
+node_modules
+dist
+dist-ssr
+dev-dist
+.env
+.env.*
+!.env.example
+*.local
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+coverage
+*.tsbuildinfo
+
+# Documentação técnica interna (não versionar)
+docs/APPS_SCRIPT_API.md
+docs/ARCHITECTURE.md
+docs/DATA_MODEL.md
+docs/GOOGLE_SHEETS_SETUP.md
+docs/INTEGRACAO_GOOGLE_SHEETS.md
+docs/MOCK_MODE.md
