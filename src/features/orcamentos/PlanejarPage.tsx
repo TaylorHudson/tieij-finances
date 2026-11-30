@@ -93,11 +93,21 @@ export function PlanejarPage() {
   const referencia = usarMocks ? DATA_REFERENCIA_MOCK : hojeISO()
   const [ano, mes] = referencia.split('-').map(Number)
   const doMes = dados.lancamentos.filter((item) => dataNoMes(item.data, ano, mes))
-  const saldo = saldoCentavos(doMes)
-  const daQuinzena = dados.orcamentos.filter((orcamento) => orcamento.quinzena === quinzena)
-  const planejado = daQuinzena.reduce((total, orcamento) => total + orcamento.valorCentavos, 0)
+  const lancamentosDaQuinzena = (q: 1 | 2) => doMes.filter((item) => item.quinzena === q)
+  const orcamentosDaQuinzena = (q: 1 | 2) => dados.orcamentos.filter((orcamento) => orcamento.quinzena === q)
+  const saldoDaQuinzena = (q: 1 | 2) => saldoCentavos(lancamentosDaQuinzena(q))
+  const planejadoDaQuinzena = (q: 1 | 2) => orcamentosDaQuinzena(q).reduce((total, orcamento) => total + orcamento.valorCentavos, 0)
+  const percentualDaQuinzena = (q: 1 | 2) => {
+    const saldo = saldoDaQuinzena(q)
+    return saldo > 0 ? Math.round((planejadoDaQuinzena(q) / saldo) * 100) : 0
+  }
+  const saldo = saldoDaQuinzena(quinzena)
+  const daQuinzena = orcamentosDaQuinzena(quinzena)
+  const planejado = planejadoDaQuinzena(quinzena)
   const livre = saldo - planejado
-  const percentual = saldo > 0 ? Math.round((planejado / saldo) * 100) : 0
+  const percentual = percentualDaQuinzena(quinzena)
+  const primeiraAtiva = quinzena === 1
+  const segundaAtiva = quinzena === 2
 
   const envelopes: EnvelopeVisual[] = usarMocks
     ? quinzena === 1
@@ -140,49 +150,80 @@ export function PlanejarPage() {
         <button
           type="button"
           onClick={() => setQuinzena(1)}
-          aria-pressed={quinzena === 1}
-          className="gradiente-principal flex h-[150px] w-full flex-col justify-between rounded-[18px] p-[14px] text-left"
+          aria-pressed={primeiraAtiva}
+          className={`flex h-[150px] w-full flex-col justify-between rounded-[18px] p-[14px] text-left ${
+            primeiraAtiva ? 'gradiente-principal' : 'border border-line bg-surface'
+          }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-[#FFFFFFCC]">1ª quinzena</span>
-            <span className="rounded-[6px] bg-[#FFFFFF29] px-[6px] py-[2px] text-[9px] font-semibold text-white">
+            <span className={`text-[11px] font-semibold ${primeiraAtiva ? 'text-[#FFFFFFCC]' : 'text-muted'}`}>
+              1ª quinzena
+            </span>
+            <span
+              className={`rounded-[6px] px-[6px] py-[2px] text-[9px] font-semibold ${
+                primeiraAtiva ? 'bg-[#FFFFFF29] text-white' : 'bg-faixa text-muted'
+              }`}
+            >
               Atual
             </span>
           </div>
-          <p className="text-[10px] text-[#FFFFFFA8]">01–15 nov</p>
+          <p className={`text-[10px] ${primeiraAtiva ? 'text-[#FFFFFFA8]' : 'text-faint'}`}>01–15 nov</p>
           <div>
-            <p className="font-display text-[20px] font-bold tracking-[-0.5px] text-white">{formatarMoeda(saldo)}</p>
-            <p className="text-[10px] text-[#FFFFFFB8]">disponível</p>
+            <p className={`font-display text-[20px] font-bold tracking-[-0.5px] ${primeiraAtiva ? 'text-white' : 'text-ink'}`}>
+              {formatarMoeda(saldoDaQuinzena(1))}
+            </p>
+            <p className={`text-[10px] ${primeiraAtiva ? 'text-[#FFFFFFB8]' : 'text-muted'}`}>disponível</p>
           </div>
           <div>
-            <div className="h-[5px] w-full overflow-hidden rounded-full bg-[#FFFFFF2E]">
-              <div
-                className="h-full rounded-full bg-white"
-                style={{ width: usarMocks ? '46px' : `${percentual}%`, maxWidth: '100%' }}
-              />
+            <div className={`h-[5px] w-full overflow-hidden rounded-full ${primeiraAtiva ? 'bg-[#FFFFFF2E]' : 'bg-faixa'}`}>
+              {primeiraAtiva ? (
+                <div
+                  className="h-full rounded-full bg-white"
+                  style={{ width: usarMocks ? '46px' : `${percentualDaQuinzena(1)}%`, maxWidth: '100%' }}
+                />
+              ) : null}
             </div>
-            <p className="mt-[6px] text-[9px] text-[#FFFFFFB8]">{usarMocks ? 33 : percentual}% usado</p>
+            <p className={`mt-[6px] text-[9px] ${primeiraAtiva ? 'text-[#FFFFFFB8]' : 'text-faint'}`}>
+              {usarMocks && primeiraAtiva ? 33 : percentualDaQuinzena(1)}% usado
+            </p>
           </div>
         </button>
 
         <button
           type="button"
           onClick={() => setQuinzena(2)}
-          aria-pressed={quinzena === 2}
-          className="flex h-[150px] w-full flex-col justify-between rounded-[18px] border border-line bg-surface p-[14px] text-left"
+          aria-pressed={segundaAtiva}
+          className={`flex h-[150px] w-full flex-col justify-between rounded-[18px] p-[14px] text-left ${
+            segundaAtiva ? 'gradiente-principal' : 'border border-line bg-surface'
+          }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-muted">2ª quinzena</span>
-            <CalendarDays className="size-[14px] text-faint" aria-hidden />
+            <span className={`text-[11px] font-semibold ${segundaAtiva ? 'text-[#FFFFFFCC]' : 'text-muted'}`}>
+              2ª quinzena
+            </span>
+            <CalendarDays className={`size-[14px] ${segundaAtiva ? 'text-white' : 'text-faint'}`} aria-hidden />
           </div>
-          <p className="text-[10px] text-faint">16–30 nov</p>
+          <p className={`text-[10px] ${segundaAtiva ? 'text-[#FFFFFFA8]' : 'text-faint'}`}>16–30 nov</p>
           <div>
-            <p className="font-display text-[20px] font-bold tracking-[-0.5px] text-ink">{formatarMoeda(0)}</p>
-            <p className="text-[10px] text-muted">aguardando salário</p>
+            <p className={`font-display text-[20px] font-bold tracking-[-0.5px] ${segundaAtiva ? 'text-white' : 'text-ink'}`}>
+              {formatarMoeda(saldoDaQuinzena(2))}
+            </p>
+            <p className={`text-[10px] ${segundaAtiva ? 'text-[#FFFFFFB8]' : 'text-muted'}`}>
+              {segundaAtiva ? 'disponível' : 'aguardando salário'}
+            </p>
           </div>
           <div>
-            <div className="h-[5px] w-full overflow-hidden rounded-full bg-faixa" />
-            <p className="mt-[6px] text-[9px] text-faint">Ainda não iniciada</p>
+            <div className={`h-[5px] w-full overflow-hidden rounded-full ${segundaAtiva ? 'bg-[#FFFFFF2E]' : 'bg-faixa'}`}>
+              {segundaAtiva ? (
+                <div
+                  className="h-full rounded-full bg-white"
+                  style={{ width: usarMocks ? '46px' : `${percentualDaQuinzena(2)}%`, maxWidth: '100%' }}
+                />
+              ) : null}
+            </div>
+            <p className={`mt-[6px] text-[9px] ${segundaAtiva ? 'text-[#FFFFFFB8]' : 'text-faint'}`}>
+              {segundaAtiva ? `${usarMocks ? 0 : percentualDaQuinzena(2)}% usado` : 'Ainda não iniciada'}
+            </p>
           </div>
         </button>
       </div>
@@ -206,26 +247,32 @@ export function PlanejarPage() {
           </div>
         </section>
 
-        <div className="mt-3 space-y-3">
-          {envelopes.map((envelope) => (
-            <Link key={envelope.id} to={`/orcamentos/${envelope.id}`} className="block">
-              <EnvelopeCard
-                nome={envelope.nome}
-                icone={envelope.icone}
-                meta={envelope.meta}
-                restante={envelope.restante}
-                gasto={envelope.gasto}
-                limite={envelope.limite}
-                percentual={envelope.percentual}
-                iconeClasse={envelope.iconeClasse}
-                barraClasse={envelope.barraClasse}
-                barraLargura={envelope.barra}
-                rotuloRestante={envelope.rotuloRestante}
-                percentualClasse={envelope.percentualClasse}
-              />
-            </Link>
-          ))}
-        </div>
+        {envelopes.length === 0 ? (
+          <p className="mt-3 text-center text-[11px] text-muted">
+            Nenhum orçamento na {rotuloQuinzena(quinzena)}.
+          </p>
+        ) : (
+          <div className="mt-3 space-y-3">
+            {envelopes.map((envelope) => (
+              <Link key={envelope.id} to={`/orcamentos/${envelope.id}`} className="block">
+                <EnvelopeCard
+                  nome={envelope.nome}
+                  icone={envelope.icone}
+                  meta={envelope.meta}
+                  restante={envelope.restante}
+                  gasto={envelope.gasto}
+                  limite={envelope.limite}
+                  percentual={envelope.percentual}
+                  iconeClasse={envelope.iconeClasse}
+                  barraClasse={envelope.barraClasse}
+                  barraLargura={envelope.barra}
+                  rotuloRestante={envelope.rotuloRestante}
+                  percentualClasse={envelope.percentualClasse}
+                />
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       {isError ? (

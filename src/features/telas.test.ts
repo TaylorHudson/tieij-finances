@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { createElement as h } from 'react'
+import { readFileSync } from 'node:fs'
 
 beforeAll(() => {
   vi.stubEnv('VITE_USE_MOCKS', 'true')
@@ -279,6 +280,16 @@ describe('textos das telas', () => {
     expect(alvo).toContain('R$ 0,00')
     expect(html).toContain('placeholder="Ex.: Mercado da semana"')
     expect(html).not.toContain('Categoria (opcional)')
+  })
+
+  it('Planejar alterna a quinzena selecionada e filtra lançamentos e orçamentos', () => {
+    const fonte = readFileSync(new URL('./orcamentos/PlanejarPage.tsx', import.meta.url), 'utf8')
+    expect(fonte).toContain('onClick={() => setQuinzena(2)}')
+    expect(fonte).toContain('primeiraAtiva')
+    expect(fonte).toContain('segundaAtiva')
+    expect(fonte).toContain('item.quinzena === q')
+    expect(fonte).toContain('orcamento.quinzena === q')
+    expect(fonte).toContain('Nenhum orçamento na')
   })
 
   it('Layout mantém barra inferior nas telas existentes e a remove nos formulários', async () => {

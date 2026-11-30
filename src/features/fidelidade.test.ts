@@ -119,7 +119,7 @@ describe('fidelidade dos ajustes aprovados', () => {
       'Ajustes', 'Aparência, categorias e ícones do app.', 'Perfil',
       'Nome, e-mail e senha', 'PERSONALIZAÇÃO', 'Aparência', 'Tema, cores e densidade',
       'Categorias', 'Criar, editar e excluir', 'Ícones', 'Escolha os símbolos dos cartões',
-      'Sair', 'tieij.cash · v0.3.2', 'Início', 'Extrato', 'Planejar', 'Ajustes',
+      'Sair', 'tieij.cash · v0.4.0', 'Início', 'Extrato', 'Planejar', 'Ajustes',
     ])
 
     for (const trecho of [
