@@ -50,7 +50,7 @@ describe('input monetário controlado em centavos', () => {
 
   it('mantém os valores iniciais coerentes em centavos', () => {
     expect(ler('../../features/lancamentos/NovoLancamentoPage.tsx')).toContain(
-      'valorCentavos: receita ? 185000 : 4650',
+      'valorCentavos: receita ? 185000 : 0',
     )
     expect(ler('../../features/orcamentos/NovoOrcamentoPage.tsx')).toContain('valorCentavos: 12500')
     expect(ler('../../features/orcamentos/EditarOrcamentoPage.tsx')).toContain(

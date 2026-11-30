@@ -36,14 +36,12 @@ export function NovoLancamentoPage() {
   } = useForm<LancamentoForm>({
     resolver: zodResolver(lancamentoFormSchema),
     defaultValues: {
-      nome: receita ? 'Salário 1ª quinzena' : 'Compras no açougue',
-      valorCentavos: receita ? 185000 : 4650,
+      nome: receita ? 'Salário 1ª quinzena' : '',
+      valorCentavos: receita ? 185000 : 0,
       data: hojeISO(),
       quinzena: '1',
-      categoriaId: receita ? null : (categorias.find((item) => item.nome === 'Carnes')?.id ?? 'cat_carnes'),
-      orcamentoId: receita
-        ? null
-        : (params.get('orcamento') ?? orcamentos.find((item) => item.nome === 'Carnes')?.id ?? 'orc_carnes'),
+      categoriaId: null,
+      orcamentoId: params.get('orcamento') ?? null,
     },
   })
 
@@ -52,8 +50,7 @@ export function NovoLancamentoPage() {
   const orcamentoId = watch('orcamentoId')
   const quinzena = watch('quinzena')
 
-  const categoriasFormulario = categorias.filter((categoria) => categoria.nome !== 'Educação')
-  const orcamentosFormulario = orcamentos.filter((orcamento) => orcamento.nome === 'Carnes' || orcamento.nome === 'Mercado')
+  const temCategorias = categorias.length > 0
 
   const aoEnviar = (valores: LancamentoForm) => {
     salvar.mutate(
@@ -117,19 +114,19 @@ export function NovoLancamentoPage() {
         <Field label="Nome" erro={errors.nome?.message} formulario>
           <Input
             {...register('nome')}
-            defaultValue={receita ? 'Salário 1ª quinzena' : 'Compras no açougue'}
+            defaultValue={receita ? 'Salário 1ª quinzena' : undefined}
             placeholder="Ex.: Mercado da semana"
             invalido={Boolean(errors.nome)}
             formulario
           />
         </Field>
 
-        {!receita ? (
+        {!receita && temCategorias ? (
           <div>
             <SecaoLabel formulario>Categoria (opcional)</SecaoLabel>
             <Chips
               formulario
-              opcoes={categoriasFormulario.map((categoria) => ({ valor: categoria.id, rotulo: categoria.nome }))}
+              opcoes={categorias.map((categoria) => ({ valor: categoria.id, rotulo: categoria.nome }))}
               selecionado={categoriaId ?? null}
               aoSelecionar={(id) => setValue('categoriaId', categoriaId === id ? null : id)}
             />
@@ -143,7 +140,7 @@ export function NovoLancamentoPage() {
               formulario
               opcoes={[
                 { valor: '__nenhum__', rotulo: 'Sem orçamento' },
-                ...orcamentosFormulario.map((orcamento) => ({ valor: orcamento.id, rotulo: orcamento.nome })),
+                ...orcamentos.map((orcamento) => ({ valor: orcamento.id, rotulo: orcamento.nome })),
               ]}
               selecionado={orcamentoId ?? '__nenhum__'}
               aoSelecionar={(id) => setValue('orcamentoId', id === '__nenhum__' ? null : id)}

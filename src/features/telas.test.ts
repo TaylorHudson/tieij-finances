@@ -178,9 +178,10 @@ describe('textos das telas', () => {
     const orcamento = textoFormulario(htmlOrcamento)
 
     const alvoLancamento = [
-      '9:41', 'Novo lançamento', 'Despesa', 'Receita', 'Valor da despesa', 'R$ 46,50', 'Nome',
-      'Compras no açougue', 'Categoria (opcional)', 'Mercado', 'Carnes', 'Transporte', 'Moradia',
-      'Lazer', 'Saúde', 'Outros', 'Orçamento (opcional)', 'Sem orçamento', 'Carnes', 'Mercado',
+      '9:41', 'Novo lançamento', 'Despesa', 'Receita', 'Valor da despesa', 'R$ 0,00', 'Nome',
+      'Categoria (opcional)', 'Mercado', 'Carnes', 'Transporte', 'Moradia',
+      'Lazer', 'Saúde', 'Educação', 'Outros', 'Orçamento (opcional)', 'Sem orçamento', 'Carnes',
+      'Mercado', 'Transporte', 'Contas fixas',
       'Quinzena', '1ª quinzena', '01–15 nov', '2ª quinzena', '16–30 nov', 'Salvar Despesa',
     ]
     const alvoReceita = [
@@ -212,14 +213,16 @@ describe('textos das telas', () => {
       lancamento.indexOf('Orçamento (opcional)'),
       lancamento.indexOf('Quinzena'),
     )
-    expect(secaoOrcamento).not.toContain('Educação')
-    expect(secaoOrcamento).not.toContain('Contas fixas')
-    expect(secaoOrcamento).not.toContain('Transporte')
+    expect(secaoOrcamento).toContain('Sem orçamento')
+    expect(secaoOrcamento).toContain('Carnes')
+    expect(secaoOrcamento).toContain('Mercado')
+    expect(secaoOrcamento).toContain('Transporte')
+    expect(secaoOrcamento).toContain('Contas fixas')
 
     for (const trecho of [
       'lucide-arrow-up-right', 'lucide-arrow-down-left', 'lucide-check', 'bg-brand',
       'sombra-cta-verde', 'font-size:40px', 'text-[12px]', 'rounded-[20px]', 'border-[1.5px]',
-      'value="R$ 46,50"', 'value="Compras no açougue"',
+      'value="R$ 0,00"', 'placeholder="Ex.: Mercado da semana"', 'name="nome"',
     ]) {
       expect(htmlLancamento, `Novo lançamento: ${trecho}`).toContain(trecho)
     }
@@ -248,6 +251,37 @@ describe('textos das telas', () => {
     for (const trecho of ['lucide-tag', 'Etiqueta', '>Carro<', 'lucide-repeat']) {
       expect(htmlOrcamento).not.toContain(trecho)
     }
+  })
+
+  it('oculta categorias quando nenhuma foi criada e mostra todos os orçamentos', async () => {
+    const { renderToString } = await import('react-dom/server')
+    const { QueryClient, QueryClientProvider } = await import('@tanstack/react-query')
+    const { MemoryRouter } = await import('react-router-dom')
+    const { queryKeys } = await import('../lib/query')
+    const { sheetsMock } = await import('../lib/mocks/cliente')
+    const { NovoLancamentoPage } = await import('./lancamentos/NovoLancamentoPage')
+    const { StatusBar } = await import('../components/StatusBar')
+
+    const dados = await sheetsMock.bootstrap()
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    client.setQueryData(queryKeys.bootstrap, { ...dados, categorias: [] })
+    const html = renderToString(
+      h(
+        QueryClientProvider,
+        { client },
+        h(MemoryRouter, { initialEntries: ['/lancamentos/novo'] }, h(StatusBar), h(NovoLancamentoPage)),
+      ),
+    )
+    const alvo = textoFormulario(html)
+
+    expect(alvo).not.toContain('Categoria (opcional)')
+    expect(alvo).toContain('Orçamento (opcional)')
+    for (const nome of ['Carnes', 'Mercado', 'Transporte', 'Contas fixas']) {
+      expect(alvo, nome).toContain(nome)
+    }
+    expect(alvo).toContain('R$ 0,00')
+    expect(html).toContain('placeholder="Ex.: Mercado da semana"')
+    expect(html).not.toContain('Categoria (opcional)')
   })
 
   it('Layout mantém barra inferior nas telas existentes e a remove nos formulários', async () => {
