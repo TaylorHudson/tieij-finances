@@ -85,8 +85,8 @@ export function useSalvar() {
       if (!usarMocks && !online) throw new OfflineError()
       return sheets.upsert(aba, comUsuarioId(aba, registro))
     },
-    onSuccess: () => {
-      void client.invalidateQueries({ queryKey: CHAVE_LEITURA })
+    onSuccess: async () => {
+      await client.invalidateQueries({ queryKey: CHAVE_LEITURA, refetchType: 'all' })
     },
   })
 }
@@ -99,8 +99,8 @@ export function useExcluir() {
       if (!usarMocks && !online) throw new OfflineError()
       return sheets.remover(aba, id)
     },
-    onSuccess: () => {
-      void client.invalidateQueries({ queryKey: CHAVE_LEITURA })
+    onSuccess: async () => {
+      await client.invalidateQueries({ queryKey: CHAVE_LEITURA, refetchType: 'all' })
     },
   })
 }

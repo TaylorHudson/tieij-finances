@@ -52,24 +52,22 @@ export function NovoLancamentoPage() {
 
   const temCategorias = categorias.length > 0
 
-  const aoEnviar = (valores: LancamentoForm) => {
-    salvar.mutate(
-      {
-        aba: 'Lancamentos',
-        registro: {
-          id: novoId('lan'),
-          tipo,
-          nome: valores.nome,
-          valorCentavos: valores.valorCentavos,
-          data: hojeISO(),
-          quinzena: Number(valores.quinzena) as 1 | 2,
-          categoriaId: valores.categoriaId || null,
-          orcamentoId: !receita ? valores.orcamentoId || null : null,
-          criadoEm: hojeISO(),
-        },
+  const aoEnviar = async (valores: LancamentoForm) => {
+    await salvar.mutateAsync({
+      aba: 'Lancamentos',
+      registro: {
+        id: novoId('lan'),
+        tipo,
+        nome: valores.nome,
+        valorCentavos: valores.valorCentavos,
+        data: hojeISO(),
+        quinzena: Number(valores.quinzena) as 1 | 2,
+        categoriaId: valores.categoriaId || null,
+        orcamentoId: !receita ? valores.orcamentoId || null : null,
+        criadoEm: hojeISO(),
       },
-      { onSuccess: () => navigate('/') },
-    )
+    })
+    navigate('/')
   }
 
   return (

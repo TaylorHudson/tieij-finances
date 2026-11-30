@@ -91,15 +91,13 @@ export function EditarOrcamentoPage() {
   const iconeSelecionado = watch('icone')
   const quinzena = watch('quinzena')
 
-  const aoEnviar = (valores: OrcamentoForm) => {
+  const aoEnviar = async (valores: OrcamentoForm) => {
     if (!orcamento) return
-    salvar.mutate(
-      {
-        aba: 'Orcamentos',
-        registro: registroOrcamentoEditado(orcamento, valores),
-      },
-      { onSuccess: () => navigate(`/orcamentos/${id}`) },
-    )
+    await salvar.mutateAsync({
+      aba: 'Orcamentos',
+      registro: registroOrcamentoEditado(orcamento, valores),
+    })
+    navigate(`/orcamentos/${id}`)
   }
 
   if (isPending && !orcamento) return <Carregando />

@@ -50,9 +50,9 @@ export function CategoriaFormPage() {
   const voltar = id && id !== 'nova' ? `/categorias/${id}` : '/categorias/nova'
   const destinoIcone = `/categorias/${id ?? 'nova'}/icone?icone=${encodeURIComponent(icone)}&nome=${encodeURIComponent(nome)}&voltar=${encodeURIComponent(voltar)}`
 
-  const aoEnviar = (valores: CategoriaForm) => {
-    salvar.mutate(
-      {
+  const aoEnviar = async (valores: CategoriaForm) => {
+    try {
+      await salvar.mutateAsync({
         aba: 'Categorias',
         registro: {
           id: categoria?.id ?? novoId('cat'),
@@ -60,9 +60,11 @@ export function CategoriaFormPage() {
           icone,
           criadoEm: categoria?.criadoEm ?? hojeISO(),
         },
-      },
-      { onSuccess: () => navigate('/ajustes/categorias'), onError: (erroAoSalvar) => setErro(erroAoSalvar.message) },
-    )
+      })
+      navigate('/ajustes/categorias')
+    } catch (erroAoSalvar) {
+      setErro(erroAoSalvar instanceof Error ? erroAoSalvar.message : 'Não foi possível salvar.')
+    }
   }
 
   return (

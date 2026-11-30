@@ -80,10 +80,10 @@ export function CategoriasPage() {
             disabled={!online}
             carregando={excluir.isPending}
             onClick={() =>
-              excluir.mutate(
-                { aba: 'Categorias', id: paraExcluir?.id ?? '' },
-                { onSuccess: () => setParaExcluir(null) },
-              )
+              void excluir
+                .mutateAsync({ aba: 'Categorias', id: paraExcluir?.id ?? '' })
+                .then(() => setParaExcluir(null))
+                .catch(() => undefined)
             }
           >
             Excluir

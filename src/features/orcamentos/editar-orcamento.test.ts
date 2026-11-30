@@ -143,7 +143,8 @@ describe('edição de orçamento', () => {
       await sheetsMock.upsert('Orcamentos', original)
     }
 
-    expect(fonte).toContain("{ onSuccess: () => navigate(`/orcamentos/${id}`) }")
+    expect(fonte).toContain('await salvar.mutateAsync({')
+    expect(fonte).toContain('navigate(`/orcamentos/${id}`)')
     expect(fonte).toContain("aba: 'Orcamentos'")
   })
 

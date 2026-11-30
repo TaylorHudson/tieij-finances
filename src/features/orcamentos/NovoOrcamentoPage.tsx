@@ -50,22 +50,20 @@ export function NovoOrcamentoPage() {
   const iconeSelecionado = watch('icone')
   const quinzena = watch('quinzena')
 
-  const aoEnviar = (valores: OrcamentoForm) => {
-    salvar.mutate(
-      {
-        aba: 'Orcamentos',
-        registro: {
-          id: novoId('orc'),
-          nome: valores.nome,
-          valorCentavos: valores.valorCentavos,
-          categoriaId: valores.categoriaId || null,
-          icone: valores.icone,
-          quinzena: Number(valores.quinzena) as 1 | 2,
-          criadoEm: hojeISO(),
-        },
+  const aoEnviar = async (valores: OrcamentoForm) => {
+    await salvar.mutateAsync({
+      aba: 'Orcamentos',
+      registro: {
+        id: novoId('orc'),
+        nome: valores.nome,
+        valorCentavos: valores.valorCentavos,
+        categoriaId: valores.categoriaId || null,
+        icone: valores.icone,
+        quinzena: Number(valores.quinzena) as 1 | 2,
+        criadoEm: hojeISO(),
       },
-      { onSuccess: () => navigate('/planejar') },
-    )
+    })
+    navigate('/planejar')
   }
 
   return (
